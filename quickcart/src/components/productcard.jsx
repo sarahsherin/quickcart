@@ -1,6 +1,6 @@
-import "../styles/productcard.css";
+import "../styles/productcart.css";
 
-function ProductCard({ product }) {
+function ProductCard({ product, onAddToCart }) {
   return (
     <div className="product-card">
       <img src={product.image} alt={product.name} className="product-image" />
@@ -8,7 +8,12 @@ function ProductCard({ product }) {
         <span className="product-category">{product.category}</span>
         <h3 className="product-name">{product.name}</h3>
         <p className="product-description">{product.description}</p>
-        <span className="product-price">${product.price}</span>
+        <div className="product-footer">
+          <span className="product-price">${product.price}</span>
+          <button className="add-to-cart-btn" onClick={() => onAddToCart(product)}>
+            Add to Cart
+          </button>
+        </div>
       </div>
     </div>
   );
